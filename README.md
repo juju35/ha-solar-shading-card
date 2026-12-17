@@ -10,9 +10,11 @@
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
 <!-- ha-marketplace:exclude-end -->
 
-<p align="center"><img src="images/icon.svg" alt="Solar Shading Card" width="120"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/images/icon.svg" alt="Solar Shading Card" width="120"></p>
 
 Follow the sun across multiple windows throughout the local day with an illustrated Lovelace card for Home Assistant. Model obstruction sectors and preview direct sunlight in five-minute steps. Read shutter closure recommendations and identify winter heat gains.
+
+Start with the Sun integration and the compass bearing of a window. Add indoor temperature and a cover entity to compare the suggested closure with the actual shutter position. The card never moves the shutters.
 
 [![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-solar-shading-card&category=plugin)
 
@@ -20,23 +22,26 @@ Follow the sun across multiple windows throughout the local day with an illustra
 |---|---|---|
 | [Solar Shading](#solar-shading) | `custom:solar-shading-card` | Follow the sun across multiple windows throughout the local day. |
 
-| Light | Dark |
+| Solar Shading Card | Solar Shading Card (dark) |
 |---|---|
-| <img src="screenshots/card.png" alt="card light" width="400"> | <img src="screenshots/card-dark.png" alt="card dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/screenshots/card.png" alt="Solar Shading" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/screenshots/card-dark.png" alt="Solar Shading, dark" width="400"> |
 
 ## Features
 
-- Follow the sun across multiple windows throughout the local day.
-- Model obstruction sectors and preview direct sunlight in five-minute steps.
-- Read shutter closure recommendations and identify winter heat gains.
-- Illustrated header, status pill, responsive tiles, light and dark themes.
-- Visual editor and YAML configuration. English and French are bundled.
+- **Illustrated 90 px header** showing daylight progress and the suggested shutter position for the first window.
+- **Facade planner** with one orientation and obstruction profile per window, including sectors that cross north.
+- **Daily exposure chart** with five-minute calculations, half-hour bars, current time and separate direct-sun intervals.
+- **Heat gain guidance** below the configured indoor temperature and shading advice at or above the upper threshold.
+- **Read-only cover comparison** converting the reported open position into percent closed.
+- **Visual editor**, YAML configuration, light and dark themes, narrow layouts and [22 languages](#translations).
 
 ## Supported integrations
 
-- Sun
-- Cover position
-- Room temperature sensors
+| Integration | What the cards use |
+|---|---|
+| [Sun](https://www.home-assistant.io/integrations/sun/) | Current azimuth and elevation, normally from `sun.sun`. |
+| [Sensor](https://www.home-assistant.io/integrations/sensor/) | Room temperature in °C or °F for shading guidance. |
+| [Cover](https://www.home-assistant.io/integrations/cover/) | Optional `current_position` attribute for the shutter comparison. |
 
 ## Prerequisites
 
@@ -47,47 +52,46 @@ Home Assistant 2024.8 or later. The Sun integration and Home Assistant home coor
 
 ### Via the Marketplace (recommended)
 
-After the first release, add [juju35/ha-solar-shading-card](https://github.com/juju35/ha-solar-shading-card) as a custom **Dashboard** repository in the Marketplace or HACS. Install **Solar Shading Card** and reload your browser.
+Once a release is available, use the button below to add the repository.
+
+[![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-solar-shading-card&category=plugin)
+
+Then click **Install**, and reload your browser when the Marketplace asks you to.
+
+You can also add it by URL.
+
+1. Open **Settings → Marketplace → Add from link** (top right, requires a GitHub account connected)
+2. Add `https://github.com/juju35/ha-solar-shading-card` — Type: **Dashboard**
+3. Open **Solar Shading Card** and click **Install**
+4. Clear your browser cache and refresh
+
+The Marketplace registers `/local/community/ha-solar-shading-card/solar-shading-card.js` for you.
 
 ### Manual
 
-1. Download `solar-shading-card.js` from the [latest release](https://github.com/juju35/ha-solar-shading-card/releases/latest) or build it locally following [Development](#development).
-2. Copy the file to `/config/www/`.
-3. Add `/local/solar-shading-card.js` as a JavaScript module under **Settings → Dashboards → Resources**.
-4. Reload the browser and open the dashboard card picker.
+Before the first release, follow [Development](#development) and use the contents of `dist/` in step 2.
+
+1. Download `solar-shading-card.js` and the `solar-shading-card.i18n.*.js` translation files from the [latest release](https://github.com/juju35/ha-solar-shading-card/releases/latest)
+2. Copy them all to `/config/www/` (without the translation files, the cards show in English)
+3. Go to **Settings → Dashboards → Resources** → Add resource:
+   - URL: `/local/solar-shading-card.js`
+   - Type: **JavaScript Module**
+4. Clear your browser cache and refresh
 <!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
-### Solar Shading
+Use the visual editor for the main settings or paste a YAML example into the dashboard code editor. Replace the example entity IDs with your own.
 
 ```yaml
+# Minimal
 type: custom:solar-shading-card
 sun: sun.sun
 azimuth: 270
-horizon: 10
-temperature: sensor.living_temperature
-threshold: 24
-cover: cover.living_room
 ```
 
-| Option | Meaning and default |
-|---|---|
-| `title` | Optional heading |
-| `windows` | List of windows with individual settings |
-| `name` | Label for a list entry |
-| `sun` | Solar position entity (sun.sun) |
-| `azimuth` | Outward orientation in degrees (180) |
-| `horizon` | Fixed obstruction angle in degrees (0) |
-| `obstacles` | Sectors with from, to and height angles |
-| `temperature` | Indoor temperature sensor (°C or °F) |
-| `threshold` | Room temperature for shading (24 °C) |
-| `heat_below` | Temperature for passive heat gains (20 °C) |
-| `cover` | Optional read-only cover position |
-
-## Daily facade planner
-
 ```yaml
+# Full example — Windows and obstruction sectors
 type: custom:solar-shading-card
 threshold: 24
 heat_below: 20
@@ -104,17 +108,31 @@ windows:
     horizon: 12
 ```
 
-The first window drives the header. Each window inherits top-level defaults. Obstacles raise the horizon over an azimuth sector in degrees, including sectors crossing north. The approximate solar path uses HA coordinates and local time at five-minute intervals. Half-hour bars show peak exposure, with a marker for now. Times list all clear intervals. The illustration follows daylight progress.
+### Solar Shading
 
-Above threshold, a room with current or upcoming exposure gets an overheating flag and an indicative closure. Below heat_below, direct sun is marked as a heating opportunity in any season. These estimates hold current room temperature constant and do not predict future temperature. No cloud model or automatic cover movement.
+| Option | Default | Description |
+|---|---|---|
+| `title` | Localized card name | Optional heading |
+| `windows` | — | List of windows with individual settings |
+| `name` | — | Label for a list entry |
+| `sun` | sun.sun | Solar position entity |
+| `azimuth` | 180 | Outward orientation in degrees clockwise from north |
+| `horizon` | 0 | Fixed obstruction angle in degrees |
+| `obstacles` | — | Sectors with from, to and height angles |
+| `temperature` | — | Indoor temperature sensor (°C or °F) |
+| `threshold` | 24 | Room temperature for shading (°C) |
+| `heat_below` | 20 | Temperature for passive heat gains (°C) |
+| `cover` | — | Optional read-only cover position |
+| `language` | Auto | Override the Home Assistant language. See [Translations](#translations). |
 
 ## Screenshots
 
-Additional views with simulated data.
+### Solar Shading
 
 | Light | Dark |
 |---|---|
-| <img src="screenshots/card-narrow.png" alt="card-narrow light" width="400"> | <img src="screenshots/card-narrow-dark.png" alt="card-narrow dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/screenshots/card.png" alt="Solar Shading" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/screenshots/card-dark.png" alt="Solar Shading, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/screenshots/card-narrow.png" alt="Solar Shading narrow" width="280"> | <img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/screenshots/card-narrow-dark.png" alt="Solar Shading narrow, dark" width="280"> |
 
 ## How it works
 
@@ -122,33 +140,69 @@ Use the outward normal of a vertical window (north 0°, east 90°, south 180°, 
 
 Optional indoor temperature enables advice at or above the threshold in °C. Suggested closure scales with exposure. Optional cover position is inverted to show percent closed. Read-only. No motor commands.
 
+The first window drives the header. Each window inherits top-level defaults. Obstacles raise the horizon over an azimuth sector in degrees, including sectors crossing north. The approximate solar path uses HA coordinates and local time at five-minute intervals. Half-hour bars show peak exposure, with a marker for now. Times list all clear intervals. The illustration follows daylight progress.
+
+At or above `threshold`, a room with current or upcoming exposure gets an overheating flag and an indicative closure. Below `heat_below`, direct sun is marked as a heating opportunity in any season. These estimates hold current room temperature constant and do not predict future temperature. No cloud model or automatic cover movement.
+
 ## Development
 
-Use Node.js 22. The build reads the module order from `src/index.js` and creates `dist/solar-shading-card.js`. Generated files stay out of Git.
-
-```sh
+```bash
 npm ci
-npm run check
-npm test
+npm run build        # bundles src/ into dist/solar-shading-card.js (+ one translation file per language)
+npm run check        # builds and checks the card (run in CI)
+npm test             # unit tests (node --test)
 npx playwright install chromium
-npm run screenshots
+npm run screenshots  # renders mock states in both themes
 python3 scripts/check_screenshots.py
 ```
 
-Set `CHROME_CHANNEL=chrome` to use an installed Chrome browser. The screenshots use local mock states only.
+The ES modules are listed in [src/index.js](src/index.js). [scripts/bundle.mjs](scripts/bundle.mjs) assembles the dashboard resource and [scripts/i18n-split.mjs](scripts/i18n-split.mjs) generates the language files. The browser only requests the translation it needs. CI builds the files from source. Generated `dist/` files stay out of Git.
 
 ### Releasing
 
-Keep the version in package.json, package-lock.json and CHANGELOG.md aligned. Attach the built JavaScript file to the matching GitHub release.
+1. Update the version in `package.json` and `package-lock.json`.
+2. Document the version in [CHANGELOG.md](CHANGELOG.md).
+3. Run the checks and attach `solar-shading-card.js` and all 21 `solar-shading-card.i18n.*.js` files to the matching release.
 
 ## Translations
 
-| Language | Source |
-|---|---|
-| English | [en.js](src/i18n/en.js) |
-| Français | [fr.js](src/i18n/fr.js) |
+The cards auto-detect the language from your Home Assistant settings. They use the full locale when translated (`sr-Latn`), otherwise its base language (`fr-FR` → `fr`, `pt-BR` → `pt`, European Portuguese), otherwise English. The following languages are supported.
 
-Use the same keys in each dictionary and register new languages in [strings.js](src/i18n/strings.js).
+| Language | Code |
+|---|---|
+| English | `en` |
+| Français | `fr` |
+| Deutsch | `de` |
+| Español | `es` |
+| Српски | `sr` |
+| Srpski (latinica) | `sr-Latn` |
+| Italiano | `it` |
+| Nederlands | `nl` |
+| Português (European, including `pt-BR`) | `pt` |
+| Polski | `pl` |
+| Română | `ro` |
+| Dansk | `da` |
+| Svenska | `sv` |
+| Български | `bg` |
+| Русский | `ru` |
+| Українська | `uk` |
+| Magyar | `hu` |
+| Slovenčina | `sk` |
+| Čeština | `cs` |
+| Slovenščina | `sl` |
+| Latviešu | `lv` |
+| Ελληνικά | `el` |
+
+Set `language` in YAML or the visual editor to override the dashboard language.
+
+```yaml
+type: custom:solar-shading-card
+sun: sun.sun
+azimuth: 270
+language: fr
+```
+
+Contributions for additional languages are welcome!
 
 ## Credits
 

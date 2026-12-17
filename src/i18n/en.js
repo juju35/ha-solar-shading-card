@@ -35,5 +35,6 @@ export default {
   "indoor_temperature": "Indoor temperature",
   "indoor_threshold_c": "Indoor threshold (°C)",
   "optional_shutter": "Optional shutter",
-  "title": "Title"
+  "title": "Title",
+  "language": "Language"
 };
