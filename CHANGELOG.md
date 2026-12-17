@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 - 2026-12-17
+
+### Fixes
+
+- Each window needs its own valid temperature or an inherited reading for closure advice. If the reading is missing, the chart remains visible and the card requests a temperature instead of suggesting a shutter position.
+
 ## 1.0.0 - 2026-12-17
 
 ### Fixes
