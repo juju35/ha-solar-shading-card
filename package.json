@@ -1,10 +1,19 @@
 {
   "name": "ha-solar-shading-card",
   "version": "0.1.0",
-  "type": "module",
+  "description": "Estimate direct sun exposure and suggest a shutter position for one facade.",
   "private": true,
+  "type": "module",
   "scripts": {
-    "build": "node build.js",
-    "test": "node --test"
-  }
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node --check dist/solar-shading-card.js",
+    "test": "node --test test/*.test.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.0",
+    "css-tree": "^3.2.1",
+    "playwright": "^1.65.1"
+  },
+  "license": "MIT"
 }
