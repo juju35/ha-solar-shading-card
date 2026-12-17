@@ -134,6 +134,12 @@ windows:
 | <img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/screenshots/card.png" alt="Solar Shading" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/screenshots/card-dark.png" alt="Solar Shading, dark" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/screenshots/card-narrow.png" alt="Solar Shading narrow" width="280"> | <img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/screenshots/card-narrow-dark.png" alt="Solar Shading narrow, dark" width="280"> |
 
+### Animations
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/screenshots/shading.gif" alt="Solar Shading animated" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/screenshots/shading-dark.gif" alt="Solar Shading animated, dark" width="400"> |
+
 ## How it works
 
 Use the outward normal of a vertical window (north 0°, east 90°, south 180°, west 270°). Set `horizon` to a fixed obstruction angle. The exposure index is the cosine of the incidence angle above that horizon. It ignores clouds and local shadows.

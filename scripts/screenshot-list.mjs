@@ -9,3 +9,8 @@ export const shots = [
     dark: true,
   },
 ];
+
+export const gifs = [
+  { type: "solar-shading-card", width: 460, file: "shading", dark: false, scene: true },
+  { type: "solar-shading-card", width: 460, file: "shading-dark", dark: true, scene: true },
+];
