@@ -148,6 +148,8 @@ The first window drives the header. Each window inherits top-level defaults. Obs
 
 At or above `threshold`, a room with current or upcoming exposure gets an overheating flag and an indicative closure. Below `heat_below`, direct sun is marked as a heating opportunity in any season. These estimates hold current room temperature constant and do not predict future temperature. No cloud model or automatic cover movement.
 
+Each window needs its own valid temperature or an inherited reading for closure advice. If the reading is missing, the chart remains visible and the card requests a temperature instead of suggesting a shutter position.
+
 ## Development
 
 ```bash

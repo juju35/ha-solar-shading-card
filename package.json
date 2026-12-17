@@ -1,6 +1,6 @@
 {
   "name": "ha-solar-shading-card",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Estimate direct sun exposure and suggest a shutter position for one facade.",
   "private": true,
   "type": "module",

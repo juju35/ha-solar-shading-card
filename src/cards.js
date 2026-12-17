@@ -171,7 +171,11 @@ export class Card extends HTMLElement {
         const actual = numeric(
           h.states[config.cover]?.attributes.current_position,
         );
-        const recommendation = live?.close
+        const recommendation = !live
+          ? t("data_unavailable")
+          : !Number.isFinite(roomTemp)
+          ? t("add_temperature_for_advice")
+          : live.close
           ? `${t("close_to") + live.close} %`
           : next?.close
             ? `${t("peak_closure") + next.close} %`
