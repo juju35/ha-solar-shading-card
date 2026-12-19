@@ -1,4 +1,4 @@
-import { artwork } from "./artwork.js";
+import { artwork, backdrop, skyPhase } from "./artwork.js";
 import { tag, fields, defaults } from "./core.js";
 import { esc, numeric, languageFor } from "./helpers.js";
 import { STRINGS } from "./i18n/strings.js";
@@ -197,7 +197,7 @@ export class Card extends HTMLElement {
       ? `${fmt(sun.azimuth)}° · ${fmt(sun.elevation)}°`
       : headline;
     const html = `<ha-card style="--c:${x ? color : "var(--secondary-text-color,#808890)"}"><style>${styles()}</style>
-    <div class="hdr ${night ? "night" : ""}"><div class="ground"></div>
+    <div class="hdr sky-${skyPhase(sun)} ${night ? "night" : ""}">${backdrop(sun)}<div class="ground"></div>
     ${artwork(progress,sunX,sunY,sun,x)}
     <div class="head"><div class="badge-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></div>
     <div class="titles"><div class="name" title="${esc(title)}">${esc(title)}</div><div class="sub">${esc(subtitle)}</div><div class="pill">${esc(status)}</div></div></div></div>
