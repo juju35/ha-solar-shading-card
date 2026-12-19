@@ -129,7 +129,7 @@ windows:
 
 | State | Light | Dark |
 |---|---|---|
-| Direct solar exposure — rotating sunbeams, pulsing halo, flowing sun arc and heat shimmer | <img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/screenshots/shading.gif" alt="Solar Shading animated" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/screenshots/shading-dark.gif" alt="Solar Shading animated, dark" width="400"> |
+| Direct solar exposure — rotating sunbeams, pulsing halo, flowing sun arc, sunbeam on the glass, heat shimmer and drifting clouds | <img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/screenshots/shading.gif" alt="Solar Shading animated" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/screenshots/shading-dark.gif" alt="Solar Shading animated, dark" width="400"> |
 
 ### Solar Shading
 

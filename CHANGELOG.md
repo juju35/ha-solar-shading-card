@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2026-12-19
+
+### Features
+
+- Illustrated header landscape: neighbour roofs, poplars and drifting clouds; the sky follows the sun (bright, golden hour, after sunset with stars and moon); tiled roof with chimney, exterior blind box and slats, a sunbeam on the glass while the window faces the sun, lit window after sunset.
+- Header animations loop seamlessly over 4 s (negative delays, periods dividing 4 s); README GIFs now cover the full loop.
+
 ## 1.0.1 - 2026-12-17
 
 ### Fixes
