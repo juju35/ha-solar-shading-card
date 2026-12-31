@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-solar-shading-card/main/images/icon.svg" alt="Solar Shading Card" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-solar-shading-card">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 Follow the sun across multiple windows throughout the local day with an illustrated Lovelace card for Home Assistant. Model obstruction sectors and preview direct sunlight in five-minute steps. Read shutter closure recommendations and identify winter heat gains.
 
 Start with the Sun integration and the compass bearing of a window. Add indoor temperature and a cover entity to compare the suggested closure with the actual shutter position. The card never moves the shutters.
