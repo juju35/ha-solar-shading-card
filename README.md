@@ -125,6 +125,7 @@ windows:
 | `heat_below` | 20 | Temperature for passive heat gains (°C) |
 | `cover` | — | Optional read-only cover position |
 | `language` | Auto | Override the Home Assistant language. See [Translations](#translations). |
+| `animations` | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 
 ## Screenshots
 

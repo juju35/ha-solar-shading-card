@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Beltéri küszöb (°C)",
   "optional_shutter": "Opcionális redőny",
   "title": "Cím",
+  "animations": "Animációk",
   "language": "Nyelv"
 };

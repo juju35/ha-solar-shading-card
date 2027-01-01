@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Próg wewnętrzny (°C)",
   "optional_shutter": "Opcjonalna roleta",
   "title": "Tytuł",
+  "animations": "Animacje",
   "language": "Język"
 };

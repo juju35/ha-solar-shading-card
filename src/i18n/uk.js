@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Внутрішній поріг (°C)",
   "optional_shutter": "Ролета (необов’язково)",
   "title": "Заголовок",
+  "animations": "Анімації",
   "language": "Мова"
 };

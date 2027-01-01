@@ -2,6 +2,7 @@ export const VERSION = "__VERSION__";
 export const tag = "solar-shading-card";
 export const fields = [
   ["language", "language", "language"],
+  ["animations", "animations", "boolean"],
   ["windows", "windows_list", "object"],
   ["obstacles", "obstructions_list", "object"],
   ["heat_below", "heat_gains_below_c", "number", -50],

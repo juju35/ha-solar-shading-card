@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Vnútorný prah (°C)",
   "optional_shutter": "Voliteľná roleta",
   "title": "Názov",
+  "animations": "Animácie",
   "language": "Jazyk"
 };

@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Εσωτερικό όριο (°C)",
   "optional_shutter": "Προαιρετικό ρολό",
   "title": "Τίτλος",
+  "animations": "Κινούμενα σχέδια",
   "language": "Γλώσσα"
 };

@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Унутрашњи праг (°C)",
   "optional_shutter": "Опциона ролетна",
   "title": "Наслов",
+  "animations": "Анимације",
   "language": "Језик"
 };

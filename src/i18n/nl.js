@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Binnengrens (°C)",
   "optional_shutter": "Optioneel rolluik",
   "title": "Titel",
+  "animations": "Animaties",
   "language": "Taal"
 };
