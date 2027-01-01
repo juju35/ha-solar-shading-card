@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Soglia interna (°C)",
   "optional_shutter": "Tapparella opzionale",
   "title": "Titolo",
+  "animations": "Animazioni",
   "language": "Lingua"
 };

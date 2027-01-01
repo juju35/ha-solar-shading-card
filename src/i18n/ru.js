@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Внутренний порог (°C)",
   "optional_shutter": "Рольставни (необязательно)",
   "title": "Заголовок",
+  "animations": "Анимации",
   "language": "Язык"
 };

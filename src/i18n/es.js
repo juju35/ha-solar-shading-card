@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Umbral interior (°C)",
   "optional_shutter": "Persiana opcional",
   "title": "Título",
+  "animations": "Animaciones",
   "language": "Idioma"
 };

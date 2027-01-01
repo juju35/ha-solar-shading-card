@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Notranji prag (°C)",
   "optional_shutter": "Neobvezna roleta",
   "title": "Naslov",
+  "animations": "Animacije",
   "language": "Jezik"
 };

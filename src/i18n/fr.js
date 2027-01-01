@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Seuil intérieur (°C)",
   "optional_shutter": "Volet facultatif",
   "title": "Titre",
+  "animations": "Animations",
   "language": "Langue"
 };

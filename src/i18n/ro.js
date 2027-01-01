@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Prag interior (°C)",
   "optional_shutter": "Rulou opțional",
   "title": "Titlu",
+  "animations": "Animații",
   "language": "Limbă"
 };

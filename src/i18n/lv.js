@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Telpas slieksnis (°C)",
   "optional_shutter": "Izvēles žalūzijas",
   "title": "Virsraksts",
+  "animations": "Animācijas",
   "language": "Valoda"
 };

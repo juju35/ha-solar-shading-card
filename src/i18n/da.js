@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Indendørs grænse (°C)",
   "optional_shutter": "Valgfri skodde",
   "title": "Titel",
+  "animations": "Animationer",
   "language": "Sprog"
 };

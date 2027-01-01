@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Innengrenzwert (°C)",
   "optional_shutter": "Optionaler Rollladen",
   "title": "Titel",
+  "animations": "Animationen",
   "language": "Sprache"
 };

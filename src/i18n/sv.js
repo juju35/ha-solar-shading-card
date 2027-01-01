@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Inomhusgräns (°C)",
   "optional_shutter": "Valfri jalusi",
   "title": "Rubrik",
+  "animations": "Animationer",
   "language": "Språk"
 };

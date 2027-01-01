@@ -36,5 +36,6 @@ export default {
   "indoor_threshold_c": "Limite interior (°C)",
   "optional_shutter": "Estore opcional",
   "title": "Título",
+  "animations": "Animações",
   "language": "Idioma"
 };
